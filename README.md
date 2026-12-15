@@ -1,6 +1,6 @@
 # BIMavens Apps Portal
 
-Static landing page for `https://apps.bimavens.com`, hosted with GitHub Pages.
+Static landing page for **https://apps.bimavens.com**, hosted with GitHub Pages from this repository (`bimavens-com/apps`).
 
 It lists BIMavens applications as tiles:
 - **Photo Effects Library** — opens `https://photos.apps.bimavens.com` (Creative Operations app).
@@ -28,17 +28,20 @@ Commit and push to `main`; GitHub Pages deploys automatically.
 
 ## Hosting and DNS
 
-### GitHub Pages
-1. Repository **Settings → Pages**.
-2. Source: **Deploy from a branch** → `main` / `/ (root)`.
-3. Custom domain: `apps.bimavens.com` (the `CNAME` file in the repo also sets this).
-4. Enable **Enforce HTTPS**.
+### GitHub Pages (configured)
+- Source: **Deploy from a branch** → `main` / `/ (root)`.
+- Custom domain: `apps.bimavens.com` (also stored in `CNAME`).
+- **Enforce HTTPS** is enabled; the GitHub Pages certificate is approved and active.
 
-### IONOS DNS (bimavens.com)
-| Purpose | Type | Host | Value |
-| --- | --- | --- | --- |
-| Apps portal | CNAME | `apps` | `bimavens-com.github.io` |
-| Photo Effects app | CNAME | `photos.apps` | Railway custom-domain CNAME target |
-| Railway verification (if requested) | TXT | value from Railway | value from Railway |
+### DNS at IONOS (bimavens.com)
+| Purpose | Type | Host | Value | Status |
+| --- | --- | --- | --- | --- |
+| Apps portal | `CNAME` | `apps` | `bimavens-com.github.io` | Active |
+| Photo Effects app | `CNAME` | `photos.apps` | `wecj18yr.up.railway.app` | Active |
+| Railway verification | `TXT` | `_railway-verify.photos.apps` | Railway-provided verification value | Active |
 
-Add `photos.apps.bimavens.com` in the Photo Effects Railway service under **Settings → Networking → Custom Domain**, then create the matching CNAME/TXT records at IONOS. Railway issues the HTTPS certificate automatically.
+The Photo Effects app runs on Railway with `photos.apps.bimavens.com` attached as a custom domain on port `8080`. Railway issues and renews its HTTPS certificate automatically.
+
+### Live URLs
+- Portal: https://apps.bimavens.com
+- Photo Effects Library: https://photos.apps.bimavens.com
